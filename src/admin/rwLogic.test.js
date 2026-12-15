@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actorLabel, ageDays, ageLabel, allowedActions, confirmText, errorMessage, forwardBody, formatBytes, photoBadge, placeLabel, rejectBody, statusBody, statusLabel, typeLabel } from './rwLogic';
+import { OWNERS, actorLabel, ageDays, ageLabel, allowedActions, confirmText, errorMessage, forwardBody, formatBytes, ownerLabel, photoBadge, placeLabel, rejectBody, statusBody, statusLabel, typeLabel } from './rwLogic';
 
 const NOW = Date.parse('2026-11-13T12:00:00Z');
 
@@ -33,6 +33,14 @@ describe('labels', () => {
     expect(formatBytes(2.5 * 1024 * 1024)).toBe('2.5 MB');
     expect(formatBytes(-1)).toBe('—');
   });
+  it('tells the Bhubaneswar and Mumbai corporations apart', () => {
+    expect(OWNERS.map(([id]) => id)).toEqual(['kiit', 'bmc', 'bda', 'mcgm', 'unknown']);
+    expect(ownerLabel('bmc')).toMatch(/^Bhubaneswar/);
+    expect(ownerLabel('mcgm')).toMatch(/^Mumbai/);
+    for (const [, label] of OWNERS) expect(label).not.toMatch(/\bBMC\b/); // locals use BMC for both cities
+    expect(ownerLabel('new_owner')).toBe('new_owner');
+    expect(ownerLabel('')).toBe('—');
+  });
   it('caps the photo badge at the server limit', () => {
     expect(photoBadge(3)).toBe('3');
     expect(photoBadge(50)).toBe('50+');
@@ -54,6 +62,7 @@ describe('request bodies', () => {
   it('builds the forward body and refuses invalid input', () => {
     expect(forwardBody('  KIIT Estate Office ', 'kiit', false)).toEqual({ office: 'KIIT Estate Office', owner: 'kiit', owner_confirmed: false });
     expect(forwardBody('BMC', 'bmc', true).owner_confirmed).toBe(true);
+    expect(forwardBody('G South ward', 'mcgm', false)).toEqual({ office: 'G South ward', owner: 'mcgm', owner_confirmed: false });
     expect(forwardBody('   ', 'kiit')).toBeNull();
     expect(forwardBody('x'.repeat(81), 'kiit')).toBeNull();
     expect(forwardBody('x'.repeat(80), 'kiit')).not.toBeNull();

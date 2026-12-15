@@ -1,28 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ApiError, fetchCandidates, fetchRegion, fetchTileManifest } from './api';
+import { ApiError } from './api';
 import Editor from './Editor';
 import Login from './Login';
+import { VIEWS, loadView } from './views';
 import './editor.css';
-
-// bounds = [south, west, north, east]: used to tell which book a phone's location belongs to
-const VIEWS = {
-  kiit: { label: 'KIIT', bounds: [20.335, 85.8, 20.375, 85.835] },
-  bangalore: { label: 'Bengaluru', bounds: [12.75, 77.4, 13.2, 77.85] },
-};
-const boxRing = ({ west, east, south, north }) => [[west, north], [east, north], [east, south], [west, south]];
-
-// What each view needs besides its shared draft: the map it sits on, suggestions to review, and a starting book
-// (only used until the server's own book has loaded).
-async function loadView(token, view) {
-  if (view === 'kiit') {
-    const [region, candidates] = await Promise.all([fetchRegion(token, 'kiit'), fetchCandidates(token, 'kiit')]);
-    return { view, candidates, voxel: { kind: 'region', region },
-      defaultBook: { slug: 'kiit', name: 'KIIT Campus', college_domain: 'kiit.ac.in', ring: boxRing(region) } };
-  }
-  const [coarse, fine, candidates] = await Promise.all([fetchTileManifest(token, 'blr'), fetchTileManifest(token, 'blr5'), fetchCandidates(token, 'bangalore')]);
-  return { view, candidates, voxel: { kind: 'tiles', manifests: { coarse, fine } },
-    defaultBook: { slug: 'bangalore', name: 'Bengaluru', college_domain: '', ring: boxRing(coarse) } };
-}
 
 const savedView = () => { try { const v = localStorage.getItem('qe-view'); return VIEWS[v] ? v : 'kiit'; } catch { return 'kiit'; } };
 
