@@ -2,7 +2,7 @@
 // Shapes mirror Honbu's GET /api/admin/quests/{view} and POST .../publish.
 import { ageLabel } from './rwLogic';
 
-export const QUEST_VIEWS = [['kiit', 'KIIT'], ['bangalore', 'Bangalore']];
+export const QUEST_VIEWS = [['kiit', 'KIIT'], ['bangalore', 'Bangalore'], ['worli', 'Worli']];
 export const PUBLISH_CONFIRM = 'This replaces the live quest list for everyone.';
 export const EDITOR_NOTE = 'Pick who can edit in the app under Flags, quest_editor, Specific people.';
 

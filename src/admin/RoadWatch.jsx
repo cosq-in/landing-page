@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ApiError, approveRwPhoto, fetchRwPhotoBlob, listRwPhotos, listRwReports, rejectRwPhoto, rwForward, rwSetStatus } from './api';
 import {
   OWNERS, MAX_OFFICE, MAX_REASON, REPORT_STATUSES, actorLabel, ageLabel, allowedActions, confirmText, errorMessage, forwardBody, formatBytes,
-  placeLabel, rejectBody, severityLabel, statusBody, statusLabel, typeLabel,
+  ownerLabel, placeLabel, rejectBody, severityLabel, statusBody, statusLabel, typeLabel,
 } from './rwLogic';
 
 const when = (iso) => (iso ? new Date(iso).toLocaleString() : '');
@@ -36,7 +36,7 @@ function ReportDetail({ report, busy, run, msg }) {
         <dt>Severity</dt><dd>{severityLabel(report.severity)}</dd>
         <dt>Reported</dt><dd>{when(report.created_at)} ({ageLabel(report.created_at)} ago)</dd>
         <dt>Backed by</dt><dd>+1 from {report.plus_one_count} {report.plus_one_count === 1 ? 'person' : 'people'}</dd>
-        {report.reported_to && <><dt>Passed on to</dt><dd>{report.reported_to}{report.owner ? ` (${report.owner.toUpperCase()}${report.owner_confirmed ? ', owner confirmed' : ''})` : ''}</dd></>}
+        {report.reported_to && <><dt>Passed on to</dt><dd>{report.reported_to}{report.owner ? ` (${ownerLabel(report.owner)}${report.owner_confirmed ? ', owner confirmed' : ''})` : ''}</dd></>}
         {(report.verified_count > 0 || report.still_broken_count > 0) && <><dt>Fix checks</dt><dd>{report.verified_count} fixed, {report.still_broken_count} still broken</dd></>}
         {report.note && <><dt>Note</dt><dd className="rw-note">{report.note}</dd></>}
         <dt>Where</dt><dd>{report.lat?.toFixed?.(5)}, {report.lng?.toFixed?.(5)}</dd>
@@ -54,7 +54,7 @@ function ReportDetail({ report, busy, run, msg }) {
       {can.forward && (
         <div className="rw-forward">
           <label className="ad-field"><span>Office name (up to {MAX_OFFICE} characters)</span>
-            <input value={office} maxLength={MAX_OFFICE} onChange={(e) => setOffice(e.target.value)} placeholder="e.g. BMC ward office" /></label>
+            <input value={office} maxLength={MAX_OFFICE} onChange={(e) => setOffice(e.target.value)} placeholder="e.g. Bhubaneswar ward office" /></label>
           <label className="ad-field"><span>Who owns this road</span>
             <select value={owner} onChange={(e) => setOwner(e.target.value)}>{OWNERS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           <label className="rw-check"><input type="checkbox" checked={ownerConfirmed} onChange={(e) => setOwnerConfirmed(e.target.checked)} /> I have checked who owns this road</label>

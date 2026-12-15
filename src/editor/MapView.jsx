@@ -144,7 +144,7 @@ export default function MapView({ voxel, token, onHint, base, voxelOpacity, ring
     return () => { map.remove(); mapRef.current = null; setReady(false); };
   }, []);
 
-  // KIIT: one baked region drawn as a single image
+  // Region maps (KIIT): one baked region drawn as a single image
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || voxel.kind !== 'region') return;
@@ -157,13 +157,13 @@ export default function MapView({ voxel, token, onHint, base, voxelOpacity, ring
     map.fitBounds([[region.west, region.south], [region.east, region.north]], { padding: 40, duration: 0 });
   }, [ready, voxel]);
 
-  // Bengaluru: tiles in view, loaded as you pan and zoom
+  // Tiled maps (Bengaluru, Worli): tiles in view, loaded as you pan and zoom
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || voxel.kind !== 'tiles') return undefined;
-    const m = voxel.manifests.coarse;
-    map.fitBounds([[m.west, m.south], [m.east, m.north]], { padding: 40, duration: 0 });
-    const layer = createTileLayer(map, { token, manifests: voxel.manifests, beforeId: 'region-fill', onHint });
+    const { west, south, east, north } = voxel.start; // the book's area, which can be much smaller than the tiles
+    map.fitBounds([[west, south], [east, north]], { padding: 40, duration: 0 });
+    const layer = createTileLayer(map, { token, manifests: voxel.manifests, label: voxel.label, beforeId: 'region-fill', onHint });
     tiles.current = layer;
     const go = () => layer.refresh();
     map.on('moveend', go);

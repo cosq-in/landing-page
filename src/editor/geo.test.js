@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { distanceM, nearby, viewAt } from './geo';
+import { VIEWS } from './views';
 
 describe('distanceM', () => {
   it('is zero for the same point and about 111 km per degree of latitude', () => {
@@ -31,10 +32,13 @@ describe('nearby', () => {
 });
 
 describe('viewAt', () => {
-  const views = { kiit: { bounds: [20.335, 85.8, 20.375, 85.835] }, bangalore: { bounds: [12.75, 77.4, 13.2, 77.85] } };
   it('names the book whose area contains the point', () => {
-    expect(viewAt(20.35, 85.82, views)).toBe('kiit');
-    expect(viewAt(12.97, 77.59, views)).toBe('bangalore');
+    expect(viewAt(20.35, 85.82, VIEWS)).toBe('kiit');
+    expect(viewAt(12.97, 77.59, VIEWS)).toBe('bangalore');
+    expect(viewAt(19.005, 72.817, VIEWS)).toBe('worli');
   });
-  it('is null elsewhere', () => expect(viewAt(28.6, 77.2, views)).toBeNull());
+  it('is null elsewhere, including the rest of Mumbai', () => {
+    expect(viewAt(28.6, 77.2, VIEWS)).toBeNull();
+    expect(viewAt(19.12, 72.85, VIEWS)).toBeNull();
+  });
 });

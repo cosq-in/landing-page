@@ -2,7 +2,10 @@
 // Rules mirror Honbu's internal/admin/roadwatch.go and internal/roadwatch/domain.go.
 
 export const REPORT_STATUSES = ['open', 'reported', 'acknowledged', 'fixed', 'verified', 'reopened'];
-export const OWNERS = [['kiit', 'KIIT'], ['bmc', 'BMC'], ['bda', 'BDA'], ['unknown', 'Not sure']];
+// 'bmc' is Bhubaneswar's corporation. Mumbai's is also called BMC in everyday use, so neither label uses that abbreviation.
+export const OWNERS = [
+  ['kiit', 'KIIT'], ['bmc', 'Bhubaneswar Municipal Corporation'], ['bda', 'BDA'], ['mcgm', 'Mumbai Municipal Corporation'], ['unknown', 'Not sure'],
+];
 export const MAX_OFFICE = 80;
 export const MAX_REASON = 200;
 export const PHOTO_QUEUE_CAP = 50; // the server returns at most this many
@@ -12,6 +15,7 @@ const TYPE_LABELS = { pothole: 'Pothole', surface: 'Rough surface', water: 'Wate
 const SEVERITY_LABELS = { 1: 'Minor', 2: 'Bad', 3: 'Dangerous' };
 
 export const statusLabel = (s) => STATUS_LABELS[s] || s || '—';
+export const ownerLabel = (o) => OWNERS.find(([id]) => id === o)?.[1] || o || '—';
 export const typeLabel = (t) => TYPE_LABELS[t] || t || '—';
 export const severityLabel = (n) => SEVERITY_LABELS[n] || '—';
 

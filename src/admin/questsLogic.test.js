@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { QUEST_VIEWS, canPublish, draftSummary, issueCountLabel, publishBlockReason, publishErrorMessage, publishResultText, viewLabel } from './questsLogic';
+import { VIEWS } from '../editor/views';
 
 const NOW = Date.parse('2026-11-14T12:00:00Z');
 const draft = { version: 7, updated_by: 'Asha', updated_at: '2026-11-13T09:00:00Z', places: 120, errors: [], warnings: [] };
 
 describe('views', () => {
-  it('lists both books with plain labels', () => {
-    expect(QUEST_VIEWS.map(([v]) => v)).toEqual(['kiit', 'bangalore']);
+  it('lists every book with plain labels', () => {
+    expect(QUEST_VIEWS.map(([v]) => v)).toEqual(['kiit', 'bangalore', 'worli']);
     expect(viewLabel('kiit')).toBe('KIIT');
     expect(viewLabel('bangalore')).toBe('Bangalore');
+    expect(viewLabel('worli')).toBe('Worli');
     expect(viewLabel('x')).toBe('x');
   });
+  it('covers the same books as the editor', () => expect(QUEST_VIEWS.map(([v]) => v)).toEqual(Object.keys(VIEWS)));
 });
 
 describe('draftSummary', () => {

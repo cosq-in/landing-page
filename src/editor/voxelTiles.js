@@ -1,4 +1,4 @@
-// Draws Bangalore's tiled voxel map under the editor map: only the tiles in view, at the detail level that suits the zoom.
+// Draws a city's tiled voxel map under the editor map: only the tiles in view, at the detail level that suits the zoom.
 import { fetchTile } from './api';
 import { regionCorners, regionToCanvas } from './voxel';
 
@@ -6,8 +6,8 @@ const MAX_IN_VIEW = 60; // beyond this (zoomed far out) the satellite base is en
 const KEEP = 160; // tiles kept in memory before the ones out of view are dropped
 const FINE_FROM_ZOOM = 14.5;
 
-/** manifests = { coarse, fine } (bake_city manifests). onHint gets a message when too far out, '' otherwise. */
-export function createTileLayer(map, { token, manifests, beforeId, onHint = () => {} }) {
+/** manifests = { coarse, fine } (bake_city manifests), label = the book's name for messages. onHint gets a message when too far out, '' otherwise. */
+export function createTileLayer(map, { token, manifests, label, beforeId, onHint = () => {} }) {
   const loaded = new Map(); // "level/r/c" -> { level, id }
   const pending = new Set();
   let style = { visible: true, opacity: 1 };
@@ -46,7 +46,7 @@ export function createTileLayer(map, { token, manifests, beforeId, onHint = () =
     const lv = level();
     const m = manifests[lv];
     const want = tilesInView(m);
-    if (want.length > MAX_IN_VIEW) { onHint('Zoom in to see the Bengaluru voxel map.'); return; }
+    if (want.length > MAX_IN_VIEW) { onHint(`Zoom in to see the ${label} voxel map.`); return; }
     onHint('');
     for (const [key, t] of loaded) if (t.level !== lv) drop(key); // the other detail level
     const run = ++seq;
