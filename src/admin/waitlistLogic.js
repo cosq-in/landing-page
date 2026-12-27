@@ -18,6 +18,6 @@ function cell(v) {
 }
 
 export function toCsv(entries) {
-  const cols = ['name', 'contact', 'city', 'area', 'source', 'created_at'];
+  const cols = ['name', 'contact', 'city', 'area', 'device', 'source', 'created_at'];
   return [cols.join(','), ...entries.map((e) => cols.map((c) => cell(e[c])).join(','))].join('\r\n');
 }
