@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { BASE, request } from '../editor/api';
-import { CITIES, cityFrom, explain, sourceFrom } from '../waitlistForm';
+import { CITIES, DEVICES, cityFrom, deviceFrom, explain, sourceFrom } from '../waitlistForm';
 
 export default function WaitlistForm() {
   const search = window.location.search;
+  const [device, setDevice] = useState(() => deviceFrom(search));
+  const android = device === 'android'; // they become testers, and Google Play adds testers by email
   const [city, setCity] = useState(() => cityFrom(search));
   const [state, setState] = useState('idle'); // idle | saving | done
   const [error, setError] = useState(null);
@@ -25,7 +27,7 @@ export default function WaitlistForm() {
       await request('/api/waitlist', { body: { ...f, source: sourceFrom(search) } });
       setState('done');
     } catch (e) {
-      const why = explain(e);
+      const why = explain(e, f.device);
       setError(why);
       setState('idle');
       if (why.field) form.elements[why.field]?.focus();
@@ -36,7 +38,7 @@ export default function WaitlistForm() {
     return (
       <div className="blk wl wl-done" id="join" role="status">
         <h2>You're in!</h2>
-        <p>You are on the waitlist. We will message you when Kurukuru opens near you.</p>
+        <p>{android ? 'We will email you a tester link for the Android app.' : 'You are on the waitlist. We will message you when Kurukuru opens near you.'}</p>
       </div>
     );
   }
@@ -45,7 +47,15 @@ export default function WaitlistForm() {
     <form className="blk wl" id="join" onSubmit={submit}>
       <h2>Join the waitlist</h2>
       <label>Your name<input name="name" autoComplete="name" maxLength={60} required {...bad('name')} /></label>
-      <label>Phone or email<input name="contact" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={120} placeholder="98765 43210" required {...bad('contact')} /></label>
+      <label>Your phone
+        <select name="device" value={device} onChange={(e) => { setDevice(e.target.value); setError(null); }} required {...bad('device')}>
+          <option value="" disabled>Pick one</option>
+          {DEVICES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+      <label>{android ? 'Your Google Play email' : 'Phone or email'}
+        <input name="contact" type={android ? 'email' : 'text'} autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={120} placeholder={android ? 'you@gmail.com' : '98765 43210'} required {...bad('contact')} />
+      </label>
       <div className="wl-two">
         <label>City
           <select name="city" value={city} onChange={(e) => setCity(e.target.value)}>

@@ -5,7 +5,7 @@
 .wl label{display:grid;gap:5px;font-weight:700;font-size:15px;min-width:0}
 .wl input,.wl select{width:100%;min-height:50px;padding:0 12px;border:3px solid var(--ink);border-radius:6px;background:#FFFCF2;color:var(--ink);font:400 17px 'DM Sans',sans-serif}
 .wl input:focus-visible,.wl select:focus-visible{outline:3px solid var(--river);outline-offset:1px}
-.wl input[aria-invalid]{border-color:var(--red)}
+.wl [aria-invalid]{border-color:var(--red)}
 .wl ::placeholder{color:#6F6B58}
 .wl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .wl .btn{width:100%}.wl .btn:disabled{filter:grayscale(.5);cursor:progress}

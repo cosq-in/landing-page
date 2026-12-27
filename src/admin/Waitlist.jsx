@@ -35,16 +35,17 @@ export default function Waitlist({ token, onAuth }) {
         <div className="ad-card">
           <p className="ad-now"><b>Cities:</b> {top(entries, 'city')}</p>
           <p className="ad-now"><b>Areas:</b> {top(entries, 'area')}</p>
+          <p className="ad-now"><b>Phones:</b> {top(entries, 'device')}</p>
           <p className="ad-now"><b>Came from:</b> {top(entries, 'source')}</p>
         </div>
       )}
       <table className="ad-table">
-        <thead><tr><th>When</th><th>Name</th><th>Contact</th><th>City</th><th>Area</th><th>From</th><th /></tr></thead>
+        <thead><tr><th>When</th><th>Name</th><th>Contact</th><th>City</th><th>Area</th><th>Phone</th><th>From</th><th /></tr></thead>
         <tbody>
-          {entries.length === 0 && <tr><td colSpan="7" className="ad-muted">Nobody yet.</td></tr>}
+          {entries.length === 0 && <tr><td colSpan="8" className="ad-muted">Nobody yet.</td></tr>}
           {entries.map((e) => (
             <tr key={e.id}>
-              <td>{new Date(e.created_at).toLocaleString()}</td><td>{e.name}</td><td>{e.contact}</td><td>{e.city}</td><td>{e.area}</td><td>{e.source}</td>
+              <td>{new Date(e.created_at).toLocaleString()}</td><td>{e.name}</td><td>{e.contact}</td><td>{e.city}</td><td>{e.area}</td><td>{e.device}</td><td>{e.source}</td>
               <td>{asking === e.id
                 ? <><button type="button" className="ad-danger" onClick={() => remove(e.id)}>Delete for good</button> <button type="button" onClick={() => setAsking(null)}>Keep</button></>
                 : <button type="button" onClick={() => setAsking(e.id)}>Remove</button>}</td>
