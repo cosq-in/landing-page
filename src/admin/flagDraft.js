@@ -42,6 +42,8 @@ export function describeAudit({ action, target, detail = {} }) {
     case 'flag_reset': return `Reset ${target} to its env var`;
     case 'user_search': return `Searched users for “${detail.q}” (${detail.results} found)`;
     case 'user_view': return `Opened user ${target}`;
+    case 'waitlist_view': return `Opened the waitlist (${detail.rows} people)`;
+    case 'waitlist_remove': return `Removed waitlist entry ${target}`;
     default: return `${action} ${target}`.trim();
   }
 }

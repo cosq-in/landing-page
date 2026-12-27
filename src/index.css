@@ -1,0 +1,21 @@
+
+/* Waitlist */
+.wl{display:grid;gap:14px;padding:22px;margin-top:26px;max-width:520px;scroll-margin-top:88px}
+.wl h2{font-size:32px}
+.wl label{display:grid;gap:5px;font-weight:700;font-size:15px;min-width:0}
+.wl input,.wl select{width:100%;min-height:50px;padding:0 12px;border:3px solid var(--ink);border-radius:6px;background:#FFFCF2;color:var(--ink);font:400 17px 'DM Sans',sans-serif}
+.wl input:focus-visible,.wl select:focus-visible{outline:3px solid var(--river);outline-offset:1px}
+.wl input[aria-invalid]{border-color:var(--red)}
+.wl ::placeholder{color:#6F6B58}
+.wl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wl .btn{width:100%}.wl .btn:disabled{filter:grayscale(.5);cursor:progress}
+.wl-note{font-size:14px}.wl-note a{text-decoration:underline}
+.wl-error{background:#FBE1DB;border:3px solid var(--red);border-radius:6px;padding:8px 12px;font-size:15px}
+.wl-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.phone img{display:block;width:100%;height:auto;border-radius:22px}
+.phone.map{width:360px}
+@media(max-width:760px){.wl{padding:16px;gap:12px;margin-top:20px}.wl h2{font-size:27px}}
+/* Pixelify Sans joins f+i into an unreadable glyph */
+h1,h2,h3,.btn,.brand,.px,.mk{font-variant-ligatures:none}
+@media(min-width:1001px){.wl{margin-bottom:44px}}
+@media(max-width:1000px){.wl{margin-bottom:4px}}

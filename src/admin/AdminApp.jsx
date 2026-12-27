@@ -9,8 +9,9 @@ import Quests from './Quests';
 import RoadWatch from './RoadWatch';
 import { photoBadge } from './rwLogic';
 import Users from './Users';
+import Waitlist from './Waitlist';
 
-const TABS = [['flags', 'Feature flags'], ['users', 'Users'], ['roadwatch', 'Road Watch'], ['quests', 'Quests'], ['activity', 'Activity']];
+const TABS = [['flags', 'Feature flags'], ['users', 'Users'], ['roadwatch', 'Road Watch'], ['quests', 'Quests'], ['waitlist', 'Waitlist'], ['activity', 'Activity']];
 
 export default function AdminApp() {
   const [token, setToken] = useState(null); // memory only: a reload means logging in again
@@ -54,6 +55,7 @@ export default function AdminApp() {
         {tab === 'users' && <Users token={token} onAuth={lost} />}
         {tab === 'roadwatch' && <RoadWatch token={token} onAuth={lost} onPhotoCount={setPhotoCount} />}
         {tab === 'quests' && <Quests token={token} onAuth={lost} />}
+        {tab === 'waitlist' && <Waitlist token={token} onAuth={lost} />}
         {tab === 'activity' && <Activity token={token} onAuth={lost} />}
       </main>
     </div>

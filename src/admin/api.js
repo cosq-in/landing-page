@@ -8,6 +8,8 @@ export const putFlag = (token, key, payload) => request(`/api/admin/flags/${enco
 export const resetFlag = (token, key) => request(`/api/admin/flags/${encodeURIComponent(key)}`, { token, method: 'DELETE' });
 export const searchUsers = (token, q) => request(`/api/admin/users?q=${encodeURIComponent(q)}`, { token });
 export const getUser = (token, id) => request(`/api/admin/users/${encodeURIComponent(id)}`, { token });
+export const listWaitlist = (token) => request('/api/admin/waitlist', { token });
+export const removeWaitlist = (token, id) => request(`/api/admin/waitlist/${encodeURIComponent(id)}`, { token, method: 'DELETE' });
 export const auditLog = (token, limit = 100) => request(`/api/admin/audit?limit=${limit}`, { token });
 
 export const listRwReports = (token, status) => request(`/api/admin/roadwatch/reports${status ? `?status=${encodeURIComponent(status)}` : ''}`, { token });

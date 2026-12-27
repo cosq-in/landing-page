@@ -1,11 +1,9 @@
 import CubeMark from './components/CubeMark';
 import FogGrid from './components/FogGrid';
 import Reveal from './components/Reveal';
-import SurveyEmbed from './components/SurveyEmbed';
+import WaitlistForm from './components/WaitlistForm';
 import useReveal from './components/useReveal';
 import './App.css';
-
-const PROTOTYPE_SRC = '/prototype/index.html';
 
 function Cloud({ left, top, width, delay = 0 }) {
   return <div className="cloud" style={{ left, top, width, animationDelay: `${-delay}s` }} />;
@@ -22,7 +20,7 @@ function Nav() {
           <a href="#explore">Explore</a>
           <a href="#vault">Vault</a>
         </div>
-        <a className="btn" href="#get">Join the Vanguard</a>
+        <a className="btn" href="#join">Join the waitlist</a>
       </div>
     </nav>
   );
@@ -36,19 +34,16 @@ function Hero() {
       <Cloud left="82%" top={50} width={100} delay={26} />
       <div className="wrap">
         <div>
-          <span className="chip">For KIIT students only</span>
-          <h1>Eradicate the Taxi Stigma.</h1>
-          <p className="lead">The hyper-local peer-to-peer campus mobility engine. Join the exclusive .edu Walled Garden.</p>
-          <div className="cta">
-            <a className="btn" href="#get">Join the Vanguard</a>
-            <a className="btn alt" href="#how">See how it works</a>
-          </div>
+          <span className="chip">Mumbai, coming soon</span>
+          <h1>Same route. New dost.</h1>
+          <p className="lead">Kurukuru matches you with people already going your way. Share the ride, split the cost, and uncover your city as you go.</p>
+          <WaitlistForm />
         </div>
         <div className="phone-col">
-          <div className="phone">
-            <iframe src={PROTOTYPE_SRC} title="Kurukuru app prototype" loading="lazy" />
+          <div className="phone map">
+            <img src="/mumbai-ride.webp" width="720" height="1477" alt="The Kurukuru map of Worli: a purple ride route runs past Atria Mall and ends at a sign reading kuru out, beside the Nehru Planetarium" />
           </div>
-          <span className="cap">Live prototype. Tap around.</span>
+          <span className="cap">Worli, on the Kurukuru map.</span>
         </div>
       </div>
       <div className="ground" />
@@ -133,7 +128,7 @@ function Explore() {
           <span className="chip">Hexbin Trajectory</span>
           <h2 style={{ margin: '16px 0 20px' }}>Unmask the Fog of War</h2>
           <p style={{ fontSize: 19 }}>
-            Your campus map natively starts completely shrouded in a stylish dark shadow. As you physically move, the PostGIS engine permanently <em>burns away</em> the fog. Be the very first student to unmask a coordinate, and you'll drop a Pioneer Landmark note for future explorers.
+            Your city map starts hidden in fog. As you move around, the fog clears for good. Leave a note at a spot you like for the next explorer to find.
           </p>
           <div className="pts">
             <div>
@@ -183,7 +178,7 @@ function Vault() {
           <span className="chip" style={{ alignSelf: 'flex-start' }}>Frictionless Ledger</span>
           <h2>Kurukuru Coins</h2>
           <p>
-            No cash. No scanning ₹10 UPI codes. Trips strictly deduct dynamically calculated KuruCoins from the Co-Pilot based on live fuel efficiency algorithms, instantly dropping them into the Pilot's Vault. Hoard them, trade them, or easily cash them out.
+            No cash. No scanning ₹10 UPI codes. Trips strictly deduct dynamically calculated KuruCoins from the Co-Pilot based on live fuel efficiency algorithms, instantly dropping them into the Pilot's Vault. Save them, spend them on rides, or cash them out.
           </p>
         </Reveal>
         <div className="vault">
@@ -213,7 +208,7 @@ function Vault() {
               </svg>
             </div>
             <h3>Badges</h3>
-            <p>Unlock badges like Trailblazer by discovering new spots around campus.</p>
+            <p>Unlock badges like Trailblazer by discovering new spots around your city.</p>
           </Reveal>
         </div>
       </div>
@@ -221,20 +216,13 @@ function Vault() {
   );
 }
 
-function CampusOnly() {
+function Groups() {
   return (
     <section className="only">
       <div className="wrap">
         <div>
-          <h2>Campus only.</h2>
-          <p style={{ marginTop: 10, maxWidth: 460 }}>Sign in with a kiit.ac.in email. Nobody else gets in.</p>
-        </div>
-        <div className="mail">
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-            <rect x="2" y="9" width="18" height="11" fill="#8E8C82" stroke="#1F2A1D" strokeWidth="2.5" />
-            <rect x="5" y="2" width="12" height="9" fill="none" stroke="#1F2A1D" strokeWidth="2.5" />
-          </svg>
-          you@kiit.ac.in
+          <h2>Your people first.</h2>
+          <p style={{ marginTop: 10, maxWidth: 560 }}>Sign in with your college email and, if your college is listed, you ride with people from your college. Everyone else rides together in the Kurukuru Commune.</p>
         </div>
       </div>
     </section>
@@ -243,13 +231,13 @@ function CampusOnly() {
 
 function Final() {
   return (
-    <section className="final" id="get">
+    <section className="final">
       <Cloud left="8%" top={50} width={110} />
       <Cloud left="76%" top={90} width={130} delay={20} />
       <div className="wrap">
-        <h2>Scan the Sector</h2>
-        <p className="final-note">We are launching soon across massive campuses in India. Reserve your Pioneer status.</p>
-        <SurveyEmbed />
+        <h2>See you on the map.</h2>
+        <p className="final-note">Kurukuru is coming to Mumbai soon. Join the waitlist and we will tell you when it opens near you.</p>
+        <a className="btn" href="#join">Join the waitlist</a>
       </div>
       <div className="ground" />
       <div className="dirt" />
@@ -266,7 +254,7 @@ export default function App() {
       <Roles />
       <Explore />
       <Vault />
-      <CampusOnly />
+      <Groups />
       <Final />
       <footer>
         <div className="wrap">
